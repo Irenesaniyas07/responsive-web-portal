@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect - Student Event Portal</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <h1 class="logo">CampusConnect</h1>
+    <nav class="main-nav">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#events">Events</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h2>Discover &amp; Register for Campus Events</h2>
+      <p>Workshops, hackathons, cultural fests and more -- all in one place.</p>
+    </div>
+  </section>
+
+  <section id="events" class="events-section container">
+    <h2 class="section-title">Upcoming Events</h2>
+    <div class="filter-bar">
+      <input type="text" id="eventSearch" placeholder="Search events..." aria-label="Search events">
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="Technical">Technical</option>
+        <option value="Cultural">Cultural</option>
+        <option value="Sports">Sports</option>
+        <option value="Workshop">Workshop</option>
+      </select>
+    </div>
+    <div id="eventGrid" class="event-grid"></div>
+  </section>
+
+  <section id="register" class="register-section container">
+    <h2 class="section-title">Register for an Event</h2>
+    <form id="registrationForm" novalidate>
+      <div class="form-row">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" required minlength="2">
+        <span class="error-message" id="fullNameError"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <span class="error-message" id="emailError"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="regNumber">Registration Number</label>
+        <input type="text" id="regNumber" name="regNumber" required pattern="^[A-Za-z0-9]{6,12}$">
+        <span class="error-message" id="regNumberError"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="eventSelect">Select Event</label>
+        <select id="eventSelect" name="eventSelect" required></select>
+        <span class="error-message" id="eventSelectError"></span>
+      </div>
+
+      <button type="submit" class="btn-primary">Register</button>
+      <p class="form-success" id="formSuccess" hidden>Registration successful! See you there.</p>
+    </form>
+  </section>
+
+  <section id="dashboard" class="dashboard-section container">
+    <h2 class="section-title">Live Registration Dashboard</h2>
+    <p class="dashboard-subtitle">Registrations per event, updated as people sign up.</p>
+    <div class="chart-wrapper">
+      <canvas id="registrationChart" width="600" height="320" role="img"
+              aria-label="Bar chart of registrations per event"></canvas>
+    </div>
+    <ul id="chartLegend" class="chart-legend"></ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2025 CampusConnect. Built for student event management.</p>
+  </div>
+</footer>
+
+<script src="js/events-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
